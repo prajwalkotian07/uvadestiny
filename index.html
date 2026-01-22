@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Uva Destiny</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI', sans-serif; background:#f9f9f9; color:#333; }
+
+    /* Splash Screen */
+    #splash {
+      position:fixed; top:0; left:0; right:0; bottom:0;
+      background:linear-gradient(135deg,#2c3e50,#3498db);
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      color:#f1c40f; z-index:1000;
+      transition:opacity 1s ease;
+    }
+    #splash h1 { font-size:2.5rem; margin-bottom:1rem; }
+    #splash p { font-size:1.2rem; }
+    #splash button {
+      margin-top:2rem; padding:0.8rem 2rem; font-size:1rem;
+      border:none; border-radius:30px; cursor:pointer;
+      background:#f1c40f; color:#2c3e50; transition:0.3s;
+    }
+    #splash button:hover { background:#d4ac0d; transform:scale(1.05); }
+
+    /* Header */
+    header {
+      background:linear-gradient(135deg,#2c3e50,#3498db);
+      color:white; padding:1rem 2rem;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    header h1 { font-size:1.8rem; letter-spacing:2px; }
+    nav a { color:white; text-decoration:none; margin:0 1rem; font-weight:500; }
+    nav a:hover { color:#f1c40f; }
+
+    /* Hero Section */
+    .hero {
+      background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover no-repeat;
+      height:70vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+      text-align:center; color:white; position:relative;
+    }
+    .hero::after {
+      content:""; position:absolute; top:0; left:0; right:0; bottom:0;
+      background:rgba(0,0,0,0.4);
+    }
+    .hero h2 { font-size:3rem; z-index:1; margin-bottom:1rem; }
+    .search-bar {
+      z-index:1; display:flex; background:white; border-radius:30px; overflow:hidden;
+      width:60%; max-width:600px;
+    }
+    .search-bar input {
+      flex:1; padding:0.8rem; border:none; outline:none; font-size:1rem;
+    }
+    .search-bar button {
+      background:#3498db; color:white; border:none; padding:0 1.5rem;
+      cursor:pointer; font-size:1rem; transition:background 0.3s;
+    }
+    .search-bar button:hover { background:#2980b9; }
+
+    /* Categories */
+    .categories {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:1.5rem; padding:2rem;
+    }
+    .category {
+      background:white; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      text-align:center; padding:1.5rem; transition:transform 0.3s;
+    }
+    .category:hover { transform:translateY(-5px); }
+    .category img {
+      width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:1rem;
+    }
+    .category h3 { font-size:1.2rem; margin-bottom:0.5rem; color:#2c3e50; }
+
+    /* Footer */
+    footer {
+      background:#2c3e50; color:white; text-align:center; padding:1rem; margin-top:2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splash">
+    <h1>Uva Destiny</h1>
+    <p>created by Prajwal Kotian</p>
+    <button onclick="hideSplash()">Start</button>
+  </div>
+
+  <!-- Main Interface -->
+  <div id="mainContent" style="display:none;">
+    <!-- Header -->
+    <header>
+      <h1>Uva Destiny</h1>
+      <nav>
+        <a href="#">Trips</a>
+        <a href="#">Hotels</a>
+        <a href="#">Restaurants</a>
+        <a href="#">Photoshoots</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h2>Discover Your Next Destination ✨</h2>
+      <div class="search-bar">
+        <input type="text" placeholder="Search places, hotels, cafes...">
+        <button>Search</button>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0" alt="Trips">
+        <h3>Trips & Vacations</h3>
+        <p>Explore breathtaking destinations for your next adventure.</p>
+      </div>
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1551776235-dde6d4829808" alt="Hotels">
+        <h3>Hotels</h3>
+        <p>Find premium stays with comfort and luxury.</p>
+      </div>
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1555992336-03a23c7b20d6" alt="Dinner">
+        <h3>Dinner Places</h3>
+        <p>Discover the best spots for fine dining.</p>
+      </div>
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1527169402691-ae2d3c1d6d5f" alt="Cafe">
+        <h3>Chai & Cafes</h3>
+        <p>Relax at cozy chai points and trendy cafes.</p>
+      </div>
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Photoshoot">
+        <h3>Photoshoot Spots</h3>
+        <p>Capture memories at stunning locations.</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 Uva Destiny | Designed for explorers 🌍</p>
+    </footer>
+  </div>
+
+  <script>
+    function hideSplash() {
+      const splash = document.getElementById('splash');
+      splash.style.opacity = '0';
+      setTimeout(() => {
+        splash.style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+      }, 1000);
+    }
+
+    // Auto-hide splash after 3 seconds if user doesn’t click
+    window.onload = () => {
+      setTimeout(hideSplash, 3000);
+    };
+  </script>
+
+</body>
+</html>
